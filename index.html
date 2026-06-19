@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gokul R – Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#18181f;
+  --accent:#00e5a0;
+  --accent2:#7c6af7;
+  --text:#f0f0f8;
+  --muted:#7a7a9a;
+  --border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ── Noise overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* ── Nav ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 4rem;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;letter-spacing:0.05em;
+  transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* ── Hero ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:6rem 4rem 4rem;position:relative;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.25);
+  color:var(--accent);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.4rem 1rem;border-radius:100px;margin-bottom:1.5rem;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem}
+h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{color:var(--muted);line-height:1.8;font-size:1.05rem;margin-bottom:2.5rem;max-width:480px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#0a0a0f;font-weight:600;
+  padding:0.8rem 2rem;border-radius:8px;text-decoration:none;font-size:0.95rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 30px rgba(0,229,160,0.25);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,229,160,0.4)}
+.btn-outline{
+  border:1px solid var(--border);color:var(--text);
+  padding:0.8rem 2rem;border-radius:8px;text-decoration:none;font-size:0.95rem;
+  transition:border-color 0.2s,background 0.2s;
+}
+.btn-outline:hover{border-color:var(--accent);background:rgba(0,229,160,0.05)}
+
+/* Hero visual */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.avatar-ring{
+  width:320px;height:320px;border-radius:50%;
+  border:1px solid rgba(0,229,160,0.2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;animation:spin 20s linear infinite;
+}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.avatar-ring::before{
+  content:'';position:absolute;inset:-20px;border-radius:50%;
+  border:1px dashed rgba(124,106,247,0.2);
+}
+.avatar-inner{
+  width:260px;height:260px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,229,160,0.15),rgba(124,106,247,0.15));
+  border:1px solid rgba(0,229,160,0.3);
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 20s linear infinite reverse;
+  font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;
+  color:var(--accent);
+}
+.skill-badges{position:absolute;display:flex;flex-direction:column;gap:0.6rem;right:-20px}
+.badge{
+  background:var(--bg3);border:1px solid var(--border);
+  padding:0.4rem 0.9rem;border-radius:100px;font-size:0.75rem;
+  color:var(--muted);white-space:nowrap;
+}
+
+/* ── Section common ── */
+section{padding:5rem 4rem;max-width:1200px;margin:0 auto}
+.section-label{
+  font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.8rem;font-weight:500;
+}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:3rem;line-height:1.2}
+
+/* ── Skills ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem}
+.skill-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem;text-align:center;
+  transition:border-color 0.2s,transform 0.2s;cursor:default;
+}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.skill-icon{font-size:1.8rem;margin-bottom:0.5rem}
+.skill-name{font-size:0.85rem;color:var(--muted);font-weight:500}
+
+/* ── Projects ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
+.project-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:2rem;transition:border-color 0.3s,transform 0.3s;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at top left,rgba(0,229,160,0.05),transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.project-card:hover{border-color:rgba(0,229,160,0.4);transform:translateY(-6px)}
+.project-card:hover::before{opacity:1}
+.project-num{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;
+  color:rgba(0,229,160,0.1);line-height:1;margin-bottom:1rem}
+.project-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:0.8rem}
+.project-desc{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
+.tag{background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);
+  color:var(--accent);font-size:0.75rem;padding:0.25rem 0.7rem;border-radius:100px}
+.project-link{
+  color:var(--muted);font-size:0.85rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.4rem;
+  transition:color 0.2s;
+}
+.project-link:hover{color:var(--accent)}
+.project-link::after{content:'→';transition:transform 0.2s}
+.project-link:hover::after{transform:translateX(4px)}
+
+/* ── Education ── */
+.edu-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:2rem;display:flex;gap:2rem;align-items:flex-start;
+  margin-bottom:1rem;transition:border-color 0.2s;
+}
+.edu-card:hover{border-color:rgba(124,106,247,0.4)}
+.edu-year{
+  font-family:'Syne',sans-serif;font-size:0.8rem;color:var(--accent2);
+  background:rgba(124,106,247,0.1);border:1px solid rgba(124,106,247,0.2);
+  padding:0.3rem 0.8rem;border-radius:100px;white-space:nowrap;height:fit-content;margin-top:0.2rem;
+}
+.edu-degree{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem}
+.edu-school{color:var(--muted);font-size:0.9rem;margin-bottom:0.4rem}
+.edu-cgpa{color:var(--accent);font-size:0.85rem;font-weight:500}
+
+/* ── Certifications ── */
+.cert-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.cert-item{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;
+  transition:border-color 0.2s;
+}
+.cert-item:hover{border-color:rgba(0,229,160,0.3)}
+.cert-icon{font-size:1.5rem}
+.cert-name{font-size:0.9rem;font-weight:500}
+
+/* ── Contact ── */
+#contact{text-align:center;padding:5rem 4rem}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:1rem}
+.contact-desc{color:var(--muted);margin-bottom:2.5rem;line-height:1.7}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.8rem 1.8rem;border-radius:8px;text-decoration:none;font-size:0.9rem;font-weight:500;
+  border:1px solid var(--border);color:var(--text);transition:all 0.2s;
+}
+.contact-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,160,0.05)}
+.contact-btn.primary{background:var(--accent);color:#0a0a0f;border-color:var(--accent)}
+.contact-btn.primary:hover{box-shadow:0 0 30px rgba(0,229,160,0.3);color:#0a0a0f}
+
+/* ── Footer ── */
+footer{
+  border-top:1px solid var(--border);padding:2rem 4rem;
+  text-align:center;color:var(--muted);font-size:0.85rem;
+}
+
+/* ── Animations ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #hero{padding:5rem 1.5rem 3rem}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  section{padding:3rem 1.5rem}
+  #contact{padding:3rem 1.5rem}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">GR.</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag"><span class="dot"></span> Open to Work</div>
+      <h1>Hi, I'm<br/><span>Gokul R</span><br/>Frontend Dev.</h1>
+      <p class="hero-desc">
+        Building responsive, clean web interfaces using HTML, CSS, Bootstrap & JavaScript.
+        Based in Tenkasi, Tamil Nadu — seeking my first frontend role in Chennai or Coimbatore.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="mailto:rgokul3112@gmail.com" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-ring">
+        <div class="avatar-inner">GR</div>
+      </div>
+      <div class="skill-badges">
+        <div class="badge">HTML5</div>
+        <div class="badge">CSS3</div>
+        <div class="badge">Bootstrap</div>
+        <div class="badge">JavaScript</div>
+        <div class="badge">Figma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="fade-up">
+    <p class="section-label">What I know</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">HTML5</div></div>
+      <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div></div>
+      <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div></div>
+      <div class="skill-card"><div class="skill-icon">📱</div><div class="skill-name">Bootstrap 5</div></div>
+      <div class="skill-card"><div class="skill-icon">🟢</div><div class="skill-name">Node.js</div></div>
+      <div class="skill-card"><div class="skill-icon">🍃</div><div class="skill-name">MongoDB</div></div>
+      <div class="skill-card"><div class="skill-icon">🐙</div><div class="skill-name">Git & GitHub</div></div>
+      <div class="skill-card"><div class="skill-icon">🎭</div><div class="skill-name">Figma</div></div>
+      <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div></div>
+      <div class="skill-card"><div class="skill-icon">📐</div><div class="skill-name">Responsive Design</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="fade-up">
+    <p class="section-label">What I built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-title">CSE Department Website</div>
+        <div class="project-desc">
+          A multi-section responsive website for the CSE department covering infrastructure,
+          lab facilities, staff profiles, and student placement records with dynamic event sections.
+        </div>
+        <div class="project-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Bootstrap 5</span>
+        </div>
+        <a href="https://github.com/rgokul3112" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-title">Train Accident Prevention System</div>
+        <div class="project-desc">
+          IoT system using ultrasonic sensors to detect track obstacles and trigger real-time alerts.
+          Integrated temperature sensors for fire hazard detection with automated notifications.
+        </div>
+        <div class="project-tags">
+          <span class="tag">IoT</span>
+          <span class="tag">Ultrasonic Sensors</span>
+          <span class="tag">Temperature Sensors</span>
+          <span class="tag">Embedded Systems</span>
+        </div>
+        <a href="https://github.com/rgokul3112" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-title">Blockchain Document Approval System</div>
+        <div class="project-desc">
+          Decentralized government document approval system using Blockchain for tamper-proof,
+          transparent multi-department verification with admin workflow and renewal cycles.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Blockchain</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">HTML/CSS/JS</span>
+        </div>
+        <a href="https://github.com/rgokul3112" target="_blank" class="project-link">View on GitHub</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="fade-up">
+    <p class="section-label">My background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-card">
+      <span class="edu-year">2025</span>
+      <div>
+        <div class="edu-degree">B.E. Computer Science Engineering</div>
+        <div class="edu-school">P.S.R Engineering College, Sivakasi</div>
+        <div class="edu-cgpa">CGPA: 7.65 / 10</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <span class="edu-year">2021</span>
+      <div>
+        <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-school">Govt. Higher Secondary School, Sattur</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem">
+      <p class="section-label">Certifications</p>
+      <div class="cert-list" style="margin-top:1rem">
+        <div class="cert-item"><div class="cert-icon">🎨</div><div class="cert-name">UI/UX Design Certificate — Learnthon</div></div>
+        <div class="cert-item"><div class="cert-icon">✅</div><div class="cert-name">Learnthon Completion Certificate</div></div>
+        <div class="cert-item"><div class="cert-icon">🏥</div><div class="cert-name">Medical Care IoT Workshop Participant</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-inner fade-up">
+    <p class="section-label">Get in touch</p>
+    <h2 class="contact-title">Let's Work Together</h2>
+    <p class="contact-desc">
+      I'm actively looking for Frontend Developer roles in Chennai and Coimbatore.
+      No bond, ready to join immediately. Let's talk!
+    </p>
+    <div class="contact-links">
+      <a href="mailto:rgokul3112@gmail.com" class="contact-btn primary">📧 Email Me</a>
+      <a href="https://github.com/rgokul3112" target="_blank" class="contact-btn">🐙 GitHub</a>
+      <a href="tel:9344439457" class="contact-btn">📞 Call Me</a>
+    </div>
+    <p style="margin-top:1.5rem;color:var(--muted);font-size:0.85rem">📍 Tenkasi, Tamil Nadu &nbsp;|&nbsp; 📱 9344439457</p>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <strong style="color:var(--accent)">Gokul R</strong> · Frontend Developer · 2025</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
